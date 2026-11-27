@@ -1,0 +1,1545 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Portal CBT Evaluasi Siber & Informatika - by Putra</title>
+<style>
+:root {
+--bg-page: #f1f5f9;
+--surface: #ffffff;
+--surface-alt: #f8fafc;
+--text-main: #0f172a;
+--text-muted: #475569;
+--primary: #1d4ed8;
+--primary-hover: #1e40af;
+--primary-soft: #eff6ff;
+--border: #cbd5e1;
+--border-light: #e2e8f0;
+--success: #15803d;
+--success-bg: #f0fdf4;
+--success-border: #86efac;
+--danger: #b91c1c;
+--danger-bg: #fef2f2;
+--danger-border: #fca5a5;
+--warn: #b45309;
+--warn-bg: #fffbeb;
+}
+
+* {
+box-sizing: border-box;
+font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+-webkit-tap-highlight-color: transparent;
+}
+
+body {
+margin: 0;
+background-color: var(--bg-page);
+color: var(--text-main);
+min-height: 100vh;
+display: flex;
+flex-direction: column;
+user-select: none;
+-webkit-user-select: none;
+}
+
+/* TOP NAVBAR PORTAL CBT */
+.navbar {
+background: var(--surface);
+border-bottom: 1px solid var(--border-light);
+padding: 12px 20px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+flex-wrap: wrap;
+gap: 10px;
+position: sticky;
+top: 0;
+z-index: 100;
+box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+
+.nav-brand {
+display: flex;
+align-items: center;
+gap: 10px;
+}
+
+.brand-logo {
+width: 34px;
+height: 34px;
+background: var(--primary);
+color: #ffffff;
+border-radius: 8px;
+display: flex;
+align-items: center;
+justify-content: center;
+font-weight: 800;
+font-size: 0.95rem;
+}
+
+.brand-title {
+font-weight: 700;
+font-size: 0.98rem;
+color: var(--text-main);
+line-height: 1.2;
+}
+
+.brand-sub {
+font-size: 0.75rem;
+color: var(--primary);
+font-weight: 700;
+}
+
+.nav-clocks {
+display: flex;
+align-items: center;
+gap: 10px;
+flex-wrap: wrap;
+}
+
+.clock-pill {
+background: var(--surface-alt);
+border: 1px solid var(--border);
+padding: 6px 12px;
+border-radius: 8px;
+font-size: 0.82rem;
+font-weight: 600;
+color: var(--text-main);
+display: flex;
+align-items: center;
+gap: 6px;
+}
+
+.timer-pill {
+background: var(--primary-soft);
+border: 1px solid #93c5fd;
+color: var(--primary);
+padding: 6px 12px;
+border-radius: 8px;
+font-size: 0.85rem;
+font-weight: 800;
+font-variant-numeric: tabular-nums;
+}
+
+.timer-pill.urgent {
+background: var(--danger-bg);
+border-color: var(--danger-border);
+color: var(--danger);
+}
+
+/* MAIN CONTAINER */
+.main-wrap {
+flex: 1;
+width: 100%;
+max-width: 820px;
+margin: 24px auto;
+padding: 0 16px;
+}
+
+.card {
+background: var(--surface);
+border: 1px solid var(--border-light);
+border-radius: 14px;
+padding: 28px;
+box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+}
+
+h1 {
+font-size: 1.4rem;
+margin: 0 0 8px;
+color: var(--text-main);
+font-weight: 800;
+}
+
+p {
+color: var(--text-muted);
+font-size: 0.92rem;
+line-height: 1.6;
+margin-top: 0;
+}
+
+/* FORM DAFTAR NAMA */
+.form-group {
+margin-bottom: 16px;
+}
+
+.form-label {
+display: block;
+font-size: 0.85rem;
+font-weight: 700;
+color: var(--text-main);
+margin-bottom: 6px;
+}
+
+.form-input {
+width: 100%;
+padding: 12px 14px;
+border: 1px solid var(--border);
+border-radius: 10px;
+font-size: 0.95rem;
+color: var(--text-main);
+background: var(--surface);
+outline: none;
+transition: border-color 0.2s, box-shadow 0.2s;
+user-select: text;
+-webkit-user-select: text;
+}
+
+.form-input:focus {
+border-color: var(--primary);
+box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+}
+
+.rules-panel {
+background: var(--warn-bg);
+border: 1px solid #fcd34d;
+border-radius: 10px;
+padding: 14px 16px;
+margin: 18px 0 22px;
+font-size: 0.85rem;
+color: #78350f;
+line-height: 1.55;
+}
+
+.rules-panel strong {
+display: block;
+margin-bottom: 4px;
+font-size: 0.9rem;
+color: #92400e;
+}
+
+.btn-primary {
+background: var(--primary);
+color: #ffffff;
+border: none;
+padding: 14px 20px;
+border-radius: 10px;
+font-weight: 700;
+font-size: 0.96rem;
+width: 100%;
+cursor: pointer;
+transition: background 0.15s;
+touch-action: manipulation;
+}
+
+.btn-primary:hover {
+background: var(--primary-hover);
+}
+
+/* AREA UJIAN */
+.exam-header-info {
+display: flex;
+justify-content: space-between;
+align-items: center;
+flex-wrap: wrap;
+gap: 10px;
+padding-bottom: 14px;
+margin-bottom: 18px;
+border-bottom: 1px solid var(--border-light);
+}
+
+.student-tag {
+font-size: 0.85rem;
+color: var(--text-muted);
+}
+
+.student-tag strong {
+color: var(--text-main);
+}
+
+.violation-tag {
+background: var(--danger-bg);
+border: 1px solid var(--danger-border);
+color: var(--danger);
+font-size: 0.8rem;
+font-weight: 700;
+padding: 4px 10px;
+border-radius: 6px;
+}
+
+.q-meta {
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin-bottom: 10px;
+font-size: 0.82rem;
+font-weight: 700;
+color: var(--primary);
+}
+
+.progress-track {
+width: 100%;
+height: 6px;
+background: #e2e8f0;
+border-radius: 999px;
+overflow: hidden;
+margin-bottom: 20px;
+}
+
+.progress-bar {
+height: 100%;
+width: 0%;
+background: var(--primary);
+transition: width 0.3s ease;
+}
+
+.question-text {
+font-size: 1.08rem;
+font-weight: 700;
+line-height: 1.55;
+color: var(--text-main);
+margin-bottom: 18px;
+}
+
+.options-list {
+display: flex;
+flex-direction: column;
+gap: 10px;
+}
+
+button.opt-btn {
+display: flex;
+align-items: flex-start;
+gap: 12px;
+text-align: left;
+background: var(--surface);
+border: 1.5px solid var(--border);
+padding: 13px 16px;
+border-radius: 10px;
+font-size: 0.94rem;
+line-height: 1.45;
+color: var(--text-main);
+width: 100%;
+cursor: pointer;
+transition: all 0.15s ease;
+touch-action: manipulation;
+}
+
+button.opt-btn:hover:not(:disabled) {
+border-color: var(--primary);
+background: var(--primary-soft);
+}
+
+.opt-letter {
+min-width: 26px;
+height: 26px;
+border-radius: 6px;
+background: var(--surface-alt);
+border: 1px solid var(--border);
+display: flex;
+align-items: center;
+justify-content: center;
+font-weight: 700;
+font-size: 0.82rem;
+color: var(--text-muted);
+}
+
+button.opt-btn.correct {
+background: var(--success-bg);
+border-color: var(--success);
+color: #14532d;
+}
+
+button.opt-btn.correct .opt-letter {
+background: var(--success);
+border-color: var(--success);
+color: #ffffff;
+}
+
+button.opt-btn.wrong {
+background: var(--danger-bg);
+border-color: var(--danger);
+color: #7f1d1d;
+}
+
+button.opt-btn.wrong .opt-letter {
+background: var(--danger);
+border-color: var(--danger);
+color: #ffffff;
+}
+
+/* KOTAK KETERANGAN SALAH / BENAR */
+.feedback-box {
+margin-top: 18px;
+padding: 15px 16px;
+border-radius: 10px;
+font-size: 0.9rem;
+line-height: 1.55;
+display: none;
+}
+
+.feedback-box.is-correct {
+background: var(--success-bg);
+border: 1px solid var(--success-border);
+border-left: 4px solid var(--success);
+color: #14532d;
+}
+
+.feedback-box.is-wrong {
+background: var(--danger-bg);
+border: 1px solid var(--danger-border);
+border-left: 4px solid var(--danger);
+color: #7f1d1d;
+}
+
+.feedback-title {
+font-weight: 800;
+font-size: 0.94rem;
+margin-bottom: 4px;
+display: block;
+}
+
+/* NAVIGASI NOMOR SOAL RINGKAS */
+.nav-dots-wrap {
+margin-top: 22px;
+padding-top: 16px;
+border-top: 1px solid var(--border-light);
+}
+
+.nav-dots-label {
+font-size: 0.78rem;
+font-weight: 700;
+color: var(--text-muted);
+margin-bottom: 8px;
+}
+
+.nav-dots {
+display: grid;
+grid-template-columns: repeat(10, 1fr);
+gap: 6px;
+}
+
+.dot-item {
+height: 28px;
+border-radius: 6px;
+border: 1px solid var(--border);
+background: var(--surface-alt);
+font-size: 0.75rem;
+font-weight: 700;
+color: var(--text-muted);
+display: flex;
+align-items: center;
+justify-content: center;
+}
+
+.dot-item.active {
+border-color: var(--primary);
+background: var(--primary-soft);
+color: var(--primary);
+}
+
+.dot-item.done-ok {
+background: var(--success);
+border-color: var(--success);
+color: #ffffff;
+}
+
+.dot-item.done-no {
+background: var(--danger);
+border-color: var(--danger);
+color: #ffffff;
+}
+
+/* HALAMAN HASIL */
+.result-header {
+text-align: center;
+padding-bottom: 18px;
+border-bottom: 1px solid var(--border-light);
+margin-bottom: 20px;
+}
+
+.badge-status {
+display: inline-block;
+padding: 5px 14px;
+border-radius: 999px;
+font-size: 0.8rem;
+font-weight: 800;
+margin-bottom: 10px;
+}
+
+.badge-pass {
+background: var(--success-bg);
+color: var(--success);
+border: 1px solid var(--success-border);
+}
+
+.badge-fail {
+background: var(--danger-bg);
+color: var(--danger);
+border: 1px solid var(--danger-border);
+}
+
+.score-display {
+font-size: 3rem;
+font-weight: 900;
+color: var(--primary);
+line-height: 1.1;
+margin: 8px 0;
+}
+
+.summary-table {
+width: 100%;
+border-collapse: collapse;
+margin-bottom: 20px;
+font-size: 0.9rem;
+}
+
+.summary-table td {
+padding: 10px 12px;
+border-bottom: 1px solid var(--border-light);
+}
+
+.summary-table td:first-child {
+color: var(--text-muted);
+font-weight: 600;
+}
+
+.summary-table td:last-child {
+text-align: right;
+font-weight: 700;
+color: var(--text-main);
+}
+
+.hidden {
+display: none !important;
+}
+
+.footer-note {
+text-align: center;
+font-size: 0.78rem;
+color: var(--text-muted);
+padding: 16px;
+}
+
+/* MODAL PELANGGARAN & ANIMASI HUKUMAN */
+.penalty-overlay {
+position: fixed;
+inset: 0;
+background: rgba(15, 23, 42, 0.88);
+backdrop-filter: blur(6px);
+display: flex;
+justify-content: center;
+align-items: center;
+padding: 16px;
+z-index: 99999;
+animation: bgPulse 1.2s infinite alternate;
+}
+
+@keyframes bgPulse {
+from { background: rgba(127, 29, 29, 0.86); }
+to { background: rgba(15, 23, 42, 0.94); }
+}
+
+.penalty-modal {
+background: #ffffff;
+border: 2px solid var(--danger);
+border-radius: 16px;
+max-width: 440px;
+width: 100%;
+padding: 26px 22px;
+text-align: center;
+box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+animation: modalShake 0.45s ease;
+}
+
+@keyframes modalShake {
+0%, 100% { transform: translateX(0); }
+20% { transform: translateX(-10px); }
+40% { transform: translateX(10px); }
+60% { transform: translateX(-6px); }
+80% { transform: translateX(6px); }
+}
+
+.penalty-icon {
+width: 56px;
+height: 56px;
+border-radius: 50%;
+background: var(--danger-bg);
+color: var(--danger);
+font-size: 1.8rem;
+display: flex;
+align-items: center;
+justify-content: center;
+margin: 0 auto 12px;
+border: 2px solid var(--danger-border);
+animation: iconBeat 0.9s infinite alternate;
+}
+
+@keyframes iconBeat {
+from { transform: scale(0.95); }
+to { transform: scale(1.08); }
+}
+
+.penalty-title {
+font-size: 1.25rem;
+font-weight: 800;
+color: var(--danger);
+margin: 0 0 8px;
+}
+
+.penalty-timer-box {
+background: var(--danger-bg);
+border: 1px solid var(--danger-border);
+border-radius: 12px;
+padding: 14px;
+margin: 16px 0;
+}
+
+.penalty-countdown {
+font-size: 2.2rem;
+font-weight: 900;
+color: var(--danger);
+font-variant-numeric: tabular-nums;
+line-height: 1.1;
+}
+
+.penalty-sub {
+font-size: 0.78rem;
+color: #991b1b;
+font-weight: 600;
+margin-top: 4px;
+}
+
+.btn-unlock {
+width: 100%;
+padding: 13px;
+border-radius: 10px;
+border: none;
+font-weight: 700;
+font-size: 0.95rem;
+background: var(--danger);
+color: #ffffff;
+cursor: pointer;
+}
+
+.btn-unlock:disabled {
+background: #cbd5e1;
+color: #64748b;
+cursor: not-allowed;
+}
+
+@media (max-width: 520px) {
+.nav-dots {
+grid-template-columns: repeat(6, 1fr);
+}
+.card {
+padding: 20px 16px;
+}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR ATAS -->
+<header class="navbar">
+<div class="nav-brand">
+<div class="brand-logo">CBT</div>
+<div>
+<div class="brand-title">Evaluasi Keamanan Siber & Informatika</div>
+<div class="brand-sub">Sistem Ujian Terawasi • by Putra</div>
+</div>
+</div>
+
+<div class="nav-clocks">
+<div class="clock-pill" id="realtime-clock">Memuat jam...</div>
+<div class="timer-pill hidden" id="exam-timer">Sisa Waktu: 60:00</div>
+</div>
+</header>
+
+<main class="main-wrap">
+<!-- HALAMAN 1: DAFTAR NAMA PESERTA -->
+<section class="card" id="register-screen">
+<h1>Registrasi Peserta Ujian</h1>
+<p>Silakan lengkapi identitas diri sebelum memulai simulasi ujian berbasis komputer (30 soal • durasi 60 menit).</p>
+
+<div class="form-group">
+<label class="form-label" for="input-nama">Nama Lengkap Peserta *</label>
+<input type="text" id="input-nama" class="form-input" placeholder="Contoh: Putra Maidy Onasis" autocomplete="off">
+</div>
+
+<div class="form-group">
+<label class="form-label" for="input-kelas">Kelas / Instansi *</label>
+<input type="text" id="input-kelas" class="form-input" placeholder="Contoh: XII IPA / Umum" autocomplete="off">
+</div>
+
+<div class="rules-panel">
+<strong>Tata Tertib & Sistem Anti-Kecurangan (by Putra):</strong>
+1. Dilarang keluar dari halaman web, berpindah tab, membuka aplikasi lain, melakukan <b>screenshot</b>, atau mengaktifkan <b>rekam layar</b>.<br>
+2. Sistem menerapkan hukuman kunci layar bertingkat:<br>
+• <b>Pelanggaran 1:</b> Dikunci <b>1 menit</b><br>
+• <b>Pelanggaran 2:</b> Dikunci <b>5 menit</b><br>
+• <b>Pelanggaran 3:</b> Dikunci <b>10 menit</b><br>
+• <b>Pelanggaran 4:</b> Otomatis <b>Diskualifikasi</b>
+</div>
+
+<button type="button" class="btn-primary" id="btn-start-exam">Mulai Ujian Sekarang</button>
+</section>
+
+<!-- HALAMAN 2: LEMBAR UJIAN -->
+<section class="card hidden" id="exam-screen">
+<div class="exam-header-info">
+<div class="student-tag">Peserta: <strong id="display-nama">-</strong> (<span id="display-kelas">-</span>)</div>
+<div class="violation-tag" id="badge-violation">Pelanggaran: 0 / 3</div>
+</div>
+
+<div class="q-meta">
+<span id="q-category">Materi</span>
+<span id="q-number">Soal 1 dari 30</span>
+</div>
+
+<div class="progress-track">
+<div class="progress-bar" id="q-progress"></div>
+</div>
+
+<div class="question-text" id="q-text"></div>
+<div class="options-list" id="q-options"></div>
+
+<!-- KOTAK KETERANGAN ALASAN SALAH / BENAR -->
+<div class="feedback-box" id="q-feedback">
+<span class="feedback-title" id="feedback-status"></span>
+<div id="feedback-reason"></div>
+</div>
+
+<button type="button" class="btn-primary hidden" id="btn-next" style="margin-top: 18px;">Soal Berikutnya</button>
+
+<div class="nav-dots-wrap">
+<div class="nav-dots-label">Status Pengerjaan (30 Soal):</div>
+<div class="nav-dots" id="nav-dots"></div>
+</div>
+</section>
+
+<!-- HALAMAN 3: HASIL UJIAN -->
+<section class="card hidden" id="result-screen">
+<div class="result-header">
+<div class="badge-status badge-pass" id="res-badge">SELESAI</div>
+<h1 id="res-title">Hasil Evaluasi Ujian</h1>
+<div class="score-display" id="res-score">0</div>
+<p id="res-subtitle">Nilai Akhir (Skala 100)</p>
+</div>
+
+<table class="summary-table">
+<tr>
+<td>Nama Peserta</td>
+<td id="res-nama">-</td>
+</tr>
+<tr>
+<td>Kelas / Instansi</td>
+<td id="res-kelas">-</td>
+</tr>
+<tr>
+<td>Waktu Selesai</td>
+<td id="res-time">-</td>
+</tr>
+<tr>
+<td>Jawaban Benar</td>
+<td id="res-correct" style="color: var(--success);">0 dari 30</td>
+</tr>
+<tr>
+<td>Jawaban Salah</td>
+<td id="res-wrong" style="color: var(--danger);">0 dari 30</td>
+</tr>
+<tr>
+<td>Catatan Pelanggaran</td>
+<td id="res-viol" style="color: var(--warn);">0 kali</td>
+</tr>
+</table>
+
+<button type="button" class="btn-primary" id="btn-restart">Ulangi Ujian dari Awal</button>
+</section>
+</main>
+
+<footer class="footer-note">
+Portal Evaluasi CBT Digital • Dikembangkan <strong>by Putra</strong>
+</footer>
+
+<!-- MODAL HUKUMAN PELANGGARAN -->
+<div class="penalty-overlay hidden" id="penalty-overlay">
+<div class="penalty-modal" id="penalty-modal">
+<div class="penalty-icon">⚠</div>
+<h2 class="penalty-title" id="penalty-heading">Pelanggaran Terdeteksi!</h2>
+<p id="penalty-desc" style="font-size: 0.88rem; color: #334155; margin-bottom: 0;">
+Sistem mendeteksi Anda keluar dari halaman, melakukan screenshot, atau membuka menu rekam layar.
+</p>
+
+<div class="penalty-timer-box">
+<div class="penalty-countdown" id="penalty-timer-text">01:00</div>
+<div class="penalty-sub" id="penalty-tier-info">Hukuman Pelanggaran Ke-1 (1 Menit)</div>
+</div>
+
+<button type="button" class="btn-unlock" id="btn-unlock" disabled>Tunggu Hukuman Selesai...</button>
+</div>
+</div>
+
+<script>
+// 1. JAM REAL-TIME
+function updateRealtimeClock() {
+var now = new Date();
+var hari = ["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"];
+var bulan = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+var h = hari[now.getDay()];
+var tgl = now.getDate();
+var bln = bulan[now.getMonth()];
+var thn = now.getFullYear();
+var jam = String(now.getHours()).padStart(2, "0");
+var mnt = String(now.getMinutes()).padStart(2, "0");
+var dtk = String(now.getSeconds()).padStart(2, "0");
+document.getElementById("realtime-clock").textContent = h + ", " + tgl + " " + bln + " " + thn + " | " + jam + ":" + mnt + ":" + dtk;
+}
+setInterval(updateRealtimeClock, 1000);
+updateRealtimeClock();
+
+// 2. BANK 30 SOAL LENGKAP + KETERANGAN ALASAN SALAH/BENAR
+var questions = [
+{
+cat: "Keamanan Browser",
+q: "1. Mengapa Google Chrome umumnya lebih cepat merilis tambalan (patch) celah zero-day dibanding Samsung Browser?",
+opts: [
+"Karena Chrome tidak menggunakan mesin Chromium",
+"Karena Google mengembangkan mesin Chromium secara langsung tanpa jeda adaptasi antarmuka pihak ketiga",
+"Karena Samsung Browser tidak mendukung pembaruan aplikasi",
+"Karena Chrome hanya dapat berjalan di sistem operasi desktop"
+ ],
+ans: 1,
+why: "Google adalah pengembang utama Chromium sehingga perbaikan celah langsung dirilis ke Chrome, sedangkan Samsung perlu menyesuaikan kode Chromium dengan antarmuka One UI dan fitur Knox terlebih dahulu."
+},
+{
+cat: "Standar Kerentanan",
+q: "2. Dalam standar penilaian CVSS, kerentanan yang memungkinkan penyerang menembus isolasi tab (sandbox escape) dan menjalankan kode jarak jauh memiliki skor...",
+opts: [
+"0.1 – 3.9 (Rendah / Low)",
+"4.0 – 6.9 (Sedang / Medium)",
+"7.0 – 8.9 (Tinggi / High)",
+"9.0 – 10.0 (Kritis / Critical)"
+ ],
+ans: 3,
+why: "Celah yang dapat dieksploitasi dari jarak jauh tanpa interaksi rumit serta mampu menembus sandbox selalu diklasifikasikan sebagai Kritis dengan rentang skor CVSS 9.0 hingga 10.0."
+},
+{
+cat: "Keamanan Perangkat Keras",
+q: "3. Apa yang terjadi pada komponen sekring mikroskopis (e-Fuse) di dalam chip Samsung Knox jika perangkat di-root secara tidak resmi?",
+opts: [
+"Kecepatan prosesor meningkat dua kali lipat",
+"e-Fuse putus permanen (status 0x1) sehingga Folder Aman dan Samsung Pass terkunci selamanya",
+"Sistem otomatis menghapus seluruh kartu SIM",
+"e-Fuse dapat disambung kembali dengan melakukan factory reset"
+ ],
+ans: 1,
+why: "e-Fuse adalah komponen fisik sekali putus (one-time programmable). Setelah putus menjadi 0x1 akibat modifikasi sistem tidak resmi, statusnya tidak bisa dikembalikan meski perangkat di-reset pabrik."
+},
+{
+cat: "Kriptografi",
+q: "4. Algoritma enkripsi simetris standar industri yang digunakan pada arsip 7-Zip maupun penyimpanan modern untuk mengacak data menjadi ciphertext adalah...",
+opts: [
+"HTTP-80",
+"AES-256",
+"HTML5",
+"DNS-53"
+ ],
+ans: 1,
+why: "AES-256 (Advanced Encryption Standard 256-bit) adalah standar enkripsi kriptografi modern. Pilihan lain seperti HTTP, HTML, dan DNS bukanlah algoritma enkripsi."
+},
+{
+cat: "Akademik TI",
+q: "5. Perbedaan mendasar antara fokus studi jurusan Ilmu Komputer dan Sistem Informasi adalah...",
+opts: [
+"Ilmu Komputer fokus pada algoritma dan rekayasa sistem, sedangkan Sistem Informasi fokus pada tata kelola TI untuk kebutuhan bisnis",
+"Ilmu Komputer tidak mempelajari bahasa pemrograman sama sekali",
+"Sistem Informasi hanya mempelajari perakitan komponen fisik komputer",
+"Keduanya memiliki kurikulum yang sama persis tanpa perbedaan"
+ ],
+ans: 0,
+why: "Ilmu Komputer mendalami teori komputasi, algoritma, dan pengembangan perangkat lunak secara mendalam, sementara Sistem Informasi menjembatani teknologi informasi dengan proses bisnis organisasi."
+},
+{
+cat: "Basis Data (SQL)",
+q: "6. Manakah perintah SQL yang tepat untuk mengambil kolom 'nama' dari tabel 'peserta' yang memiliki status 'aktif'?",
+opts: [
+"DELETE nama FROM peserta WHERE status = 'aktif';",
+"SELECT nama FROM peserta WHERE status = 'aktif';",
+"INSERT INTO peserta (nama) VALUES ('aktif');",
+"DROP TABLE peserta WHERE status = 'aktif';"
+ ],
+ans: 1,
+why: "Perintah SELECT digunakan untuk membaca data, sedangkan DELETE dan DROP berfungsi menghapus data/tabel dan INSERT berfungsi menambah data baru."
+},
+{
+cat: "Rekayasa Sosial",
+q: "7. Serangan siber yang memanipulasi psikologi korban melalui pesan palsu agar korban menyerahkan kata sandi atau menginstal file APK berbahaya disebut...",
+opts: [
+"Social Engineering dan Phishing",
+"Defragmentasi Disk",
+"Overclocking Prosesor",
+"Load Balancing"
+ ],
+ans: 0,
+why: "Phishing adalah bentuk rekayasa sosial (social engineering) yang menipu pengguna agar membocorkan kredensial sensitif secara sukarela."
+},
+{
+cat: "Kelembagaan Siber",
+q: "8. Perguruan tinggi kedinasan di bawah naungan Badan Siber dan Sandi Negara (BSSN) yang mencetak ahli kriptografi dan keamanan siber adalah...",
+opts: [
+"PKN STAN",
+"Poltek SSN (Politeknik Siber dan Sandi Negara)",
+"IPDN",
+"Polstat STIS"
+ ],
+ans: 1,
+why: "Poltek SSN berada langsung di bawah BSSN, sedangkan STAN (Kemenkeu), IPDN (Kemendagri), dan STIS (BPS) berada di bawah instansi yang berbeda."
+},
+{
+cat: "Logika Pemrograman",
+q: "9. Dalam pemrograman Python, struktur 'if nilai >= 75:' digunakan untuk...",
+opts: [
+"Mengulang perintah terus-menerus tanpa berhenti",
+"Menjalankan blok kode tertentu hanya jika kondisi logika bernilai benar (True)",
+"Mengubah tipe data teks menjadi gambar",
+"Menghapus seluruh variabel di memori"
+ ],
+ans: 1,
+why: "Pernyataan 'if' merupakan percabangan bersyarat, bukan perulangan (loop) maupun fungsi penghapus memori."
+},
+{
+cat: "Keamanan Jaringan",
+q: "10. Mengapa protokol HTTPS jauh lebih aman dibanding HTTP saat terhubung ke jaringan Wi-Fi publik?",
+opts: [
+"Karena HTTPS mengenkripsi komunikasi data dengan sertifikat SSL/TLS sehingga sulit disadap",
+"Karena HTTPS memblokir semua akses ke situs luar negeri",
+"Karena HTTPS otomatis mematikan koneksi Wi-Fi setiap 5 menit",
+"Karena HTTPS tidak memerlukan alamat IP"
+ ],
+ans: 0,
+why: "HTTPS membungkus lalu lintas HTTP dengan enkripsi TLS/SSL sehingga pihak ketiga di jaringan yang sama tidak dapat membaca isi paket data."
+},
+{
+cat: "Otentikasi",
+q: "11. Apa tujuan utama penerapan Multi-Factor Authentication (MFA / 2FA) pada akun digital?",
+opts: [
+"Mempercepat proses pengunduhan file berukuran besar",
+"Menambah lapisan verifikasi kedua selain kata sandi agar akun tetap aman meski password bocor",
+"Mengganti nama pengguna secara otomatis setiap hari",
+"Menghapus kebutuhan akan koneksi internet"
+ ],
+ans: 1,
+why: "MFA mewajibkan bukti identitas tambahan (seperti kode OTP atau kunci fisik) sehingga pencurian kata sandi saja tidak cukup untuk membobol akun."
+},
+{
+cat: "Malware",
+q: "12. Jenis perangkat lunak berbahaya yang mengunci serta mengenkripsi seluruh file korban lalu meminta uang tebusan disebut...",
+opts: [
+"Adware",
+"Ransomware",
+"Firewall",
+"Compiler"
+ ],
+ans: 1,
+why: "Ransomware menyandera data korban menggunakan enkripsi kuat dan menuntut tebusan (ransom) untuk kunci dekripsinya."
+},
+{
+cat: "Jaringan Komputer",
+q: "13. Sistem yang berfungsi menerjemahkan nama domain seperti 'www.contoh.com' menjadi alamat IP numerik server adalah...",
+opts: [
+"DNS (Domain Name System)",
+"DHCP",
+"BIOS",
+"SSD"
+ ],
+ans: 0,
+why: "DNS berperan sebagai buku telepon internet yang memetakan nama domain yang mudah dibaca manusia ke alamat IP server."
+},
+{
+cat: "Arsitektur Web",
+q: "14. Dalam pengembangan web front-end, peran utama bahasa JavaScript adalah...",
+opts: [
+"Mengatur struktur kerangka halaman saja",
+"Memberikan interaktivitas, logika dinamis, dan manipulasi elemen halaman secara langsung",
+"Menyimpan data permanen di hard disk server tanpa backend",
+"Menggantikan fungsi sistem operasi komputer"
+ ],
+ans: 1,
+why: "HTML menyusun struktur, CSS mengatur tampilan visual, dan JavaScript mengendalikan logika interaktif di sisi browser."
+},
+{
+cat: "Keamanan Kriptografi",
+q: "15. Apa perbedaan utama antara fungsi Hash (seperti SHA-256) dengan Enkripsi (seperti AES)?",
+opts: [
+"Hash bersifat satu arah (tidak bisa dikembalikan ke teks asli), sedangkan enkripsi bersifat dua arah menggunakan kunci",
+"Hash hanya bisa digunakan untuk file video",
+"Enkripsi tidak menggunakan kunci sama sekali",
+"Keduanya menghasilkan output yang dapat dibaca langsung tanpa alat"
+ ],
+ans: 0,
+why: "Fungsi hash dirancang satu arah untuk memverifikasi integritas data atau menyimpan password, sedangkan enkripsi dapat didekripsi kembali dengan kunci yang sesuai."
+},
+{
+cat: "Serangan Jaringan",
+q: "16. Serangan DDoS (Distributed Denial of Service) bertujuan untuk...",
+opts: [
+"Mencuri kode sumber aplikasi secara diam-diam",
+"Membanjiri server target dengan lalu lintas palsu dari banyak perangkat hingga layanan lumpuh",
+"Memperbaiki celah keamanan pada router",
+"Mengenkripsi database agar lebih cepat diakses"
+ ],
+ans: 1,
+why: "DDoS menghabiskan kapasitas bandwidth atau sumber daya CPU/RAM server dengan jutaan permintaan serentak sehingga pengguna sah tidak dapat mengakses layanan."
+},
+{
+cat: "Pemrograman C",
+q: "17. Pada bahasa C, fungsi standar yang digunakan untuk menampilkan teks keluaran ke layar konsol adalah...",
+opts: [
+"scanf()",
+"printf()",
+"malloc()",
+"return 0;"
+ ],
+ans: 1,
+why: "printf() mencetak output ke layar, sedangkan scanf() digunakan untuk membaca input dari pengguna."
+},
+{
+cat: "Keamanan Sistem",
+q: "18. Konsep 'Principle of Least Privilege' dalam keamanan informasi berarti...",
+opts: [
+"Semua pengguna diberikan hak akses administrator penuh",
+"Setiap pengguna atau program hanya diberikan hak akses minimum yang benar-benar diperlukan untuk tugasnya",
+"Kata sandi tidak perlu diubah selamanya",
+"Semua port jaringan dibuka untuk umum"
+ ],
+ans: 1,
+why: "Membatasi hak akses seminimal mungkin mencegah peretas mengambil alih seluruh sistem apabila satu akun berhasil disusupi."
+},
+{
+cat: "Perangkat Lunak",
+q: "19. Kerentanan keamanan perangkat lunak yang baru ditemukan dan belum memiliki tambalan resmi dari pengembang disebut...",
+opts: [
+"Zero-Day Vulnerability",
+"Open Source License",
+"Beta Release",
+"Cache Memory"
+ ],
+ans: 0,
+why: "Disebut Zero-Day karena pengembang memiliki 'nol hari' waktu peringatan sebelum celah tersebut diketahui atau dieksploitasi."
+},
+{
+cat: "Jaringan & Keamanan",
+q: "20. Perangkat lunak atau perangkat keras yang bertugas menyaring lalu lintas jaringan masuk dan keluar berdasarkan aturan keamanan adalah...",
+opts: [
+"Firewall",
+"Defragmenter",
+"Spreadsheet",
+"Text Editor"
+ ],
+ans: 0,
+why: "Firewall memeriksa paket data jaringan dan memblokir koneksi mencurigakan yang melanggar kebijakan keamanan."
+},
+{
+cat: "Struktur Data",
+q: "21. Struktur data yang bekerja dengan prinsip LIFO (Last In, First Out — data terakhir masuk adalah yang pertama keluar) adalah...",
+opts: [
+"Queue (Antrean)",
+"Stack (Tumpukan)",
+"Array Acak",
+"Database Relasional"
+ ],
+ans: 1,
+why: "Stack bekerja seperti tumpukan buku (LIFO), sedangkan Queue bekerja dengan prinsip FIFO (First In, First Out)."
+},
+{
+cat: "Keamanan Aplikasi Web",
+q: "22. Teknik serangan yang menyisipkan perintah SQL berbahaya ke dalam kolom input formulir login web disebut...",
+opts: [
+"SQL Injection (SQLi)",
+"Brute Force Wi-Fi",
+"Hardware Overheat",
+"Screen Mirroring"
+ ],
+ans: 0,
+why: "SQL Injection terjadi ketika input pengguna tidak divalidasi sehingga diproses langsung sebagai perintah database oleh server."
+},
+{
+cat: "Sistem Operasi",
+q: "23. Bagian inti dari sistem operasi yang mengatur komunikasi antara perangkat keras (CPU, memori) dan perangkat lunak adalah...",
+opts: [
+"Kernel",
+"Wallpaper",
+"Browser",
+"Taskbar"
+ ],
+ans: 0,
+why: "Kernel adalah komponen paling fundamental dalam sistem operasi yang mengelola manajemen memori, proses, dan perangkat keras."
+},
+{
+cat: "Keamanan Browser",
+q: "24. Fitur isolasi proses pada browser modern yang memisahkan setiap tab agar kode berbahaya di satu tab tidak bisa mengakses tab lain disebut...",
+opts: [
+"Sandboxing",
+"Bookmarking",
+"Autofill",
+"Dark Mode"
+ ],
+ans: 0,
+why: "Sandboxing membatasi ruang gerak proses tab web sehingga eksploitasi pada satu situs terisolasi dari sistem utama."
+},
+{
+cat: "Kriptografi Kunci Publik",
+q: "25. Pada kriptografi asimetris, kunci manakah yang dibagikan secara terbuka kepada siapa saja untuk mengenkripsi pesan?",
+opts: [
+"Public Key (Kunci Publik)",
+"Private Key (Kunci Privat)",
+"Master PIN",
+"Recovery Seed"
+ ],
+ans: 0,
+why: "Public key dibagikan secara bebas untuk mengenkripsi data atau memverifikasi tanda tangan digital, sedangkan private key wajib dirahasiakan pemiliknya."
+},
+{
+cat: "Jaringan",
+q: "26. Protokol yang digunakan untuk melakukan koneksi remote terminal terenkripsi ke server Linux adalah...",
+opts: [
+"SSH (Secure Shell)",
+"Telnet",
+"FTP Biasa",
+"HTTP"
+ ],
+ans: 0,
+why: "SSH mengenkripsi seluruh sesi kendali jarak jauh, menggantikan Telnet yang mengirim data dalam bentuk teks polos (plaintext)."
+},
+{
+cat: "Logika Biner",
+q: "27. Dalam sistem bilangan biner komputer, 1 Byte terdiri dari berapa bit?",
+opts: [
+"4 bit",
+"8 bit",
+"16 bit",
+"32 bit"
+ ],
+ans: 1,
+why: "Satu byte standar terdiri atas 8 bit (digit biner 0 atau 1), yang mampu merepresentasikan 256 kombinasi nilai."
+},
+{
+cat: "Keamanan Mobile",
+q: "28. Mengapa menginstal aplikasi dari luar toko resmi (sideloading file .apk dari pesan chat) berisiko tinggi terhadap keamanan?",
+opts: [
+"Karena file APK luar toko resmi tidak melewati pemindaian keamanan Google Play Protect dan sering disisipi spyware/trojan",
+"Karena file APK selalu berukuran lebih dari 50 GB",
+"Karena HP otomatis mati total saat mengunduh APK",
+"Karena APK hanya bisa dibuka di komputer"
+ ],
+ans: 0,
+why: "Penyerang kerap menyamarkan malware pencuri OTP/perbankan sebagai undangan pernikahan atau resi paket berformat .apk."
+},
+{
+cat: "Forensik & Log",
+q: "29. Catatan kronologis aktivitas sistem, login pengguna, dan peristiwa keamanan pada server yang digunakan untuk audit forensik disebut...",
+opts: [
+"Audit Log / System Log",
+"Cache Browser",
+"Recycle Bin",
+"Screensaver"
+ ],
+ans: 0,
+why: "System/Audit Log merekam jejak waktu dan aktivitas penting sehingga administrator dapat melacak kronologi insiden siber."
+},
+{
+cat: "Etika & Hukum Siber",
+q: "30. Tindakan menguji kerentanan sistem komputer secara legal dengan izin tertulis dari pemilik sistem untuk memperbaiki celah keamanan disebut...",
+opts: [
+"Penetration Testing / Ethical Hacking",
+"Defacing Ilegal",
+"Carding",
+"Ransomware Extortion"
+ ],
+ans: 0,
+why: "Penetration testing dilakukan secara sah berdasarkan kontrak/izin resmi untuk menemukan dan menutup kerentanan sebelum disalahgunakan peretas jahat."
+}
+];
+
+// 3. VARIABEL STATUS UJIAN
+var studentName = "";
+var studentClass = "";
+var currentIndex = 0;
+var correctCount = 0;
+var wrongCount = 0;
+var answerStatus = new Array(questions.length).fill(null);
+
+var examDurationSeconds = 60 * 60; // 60 Menit
+var examTimerInterval = null;
+
+var violationCount = 0;
+var maxViolationsAllowed = 3; // Pelanggaran ke-4 langsung diskualifikasi
+var isExamRunning = false;
+var isLockedByPenalty = false;
+var lastViolationStamp = 0;
+var penaltyCountdownInterval = null;
+
+// 4. INISIALISASI NAVIGASI NOMOR SOAL
+function buildNavDots() {
+var container = document.getElementById("nav-dots");
+container.innerHTML = "";
+for (var i = 0; i < questions.length; i++) {
+var dot = document.createElement("div");
+dot.className = "dot-item";
+dot.id = "dot-" + i;
+dot.textContent = i + 1;
+container.appendChild(dot);
+}
+}
+
+function updateNavDots() {
+for (var i = 0; i < questions.length; i++) {
+var dot = document.getElementById("dot-" + i);
+if (!dot) continue;
+dot.className = "dot-item";
+if (answerStatus[i] === true) {
+dot.classList.add("done-ok");
+} else if (answerStatus[i] === false) {
+dot.classList.add("done-no");
+}
+if (i === currentIndex) {
+dot.classList.add("active");
+}
+}
+}
+
+// 5. FULLSCREEN & PROTEKSI KEYBOARD / SCREENSHOT / REKAM LAYAR
+function requestSafeFullscreen() {
+var el = document.documentElement;
+if (el.requestFullscreen) {
+el.requestFullscreen().catch(function() {});
+} else if (el.webkitRequestFullscreen) {
+el.webkitRequestFullscreen();
+}
+}
+
+function exitSafeFullscreen() {
+if (document.fullscreenElement || document.webkitFullscreenElement) {
+if (document.exitFullscreen) {
+document.exitFullscreen().catch(function() {});
+} else if (document.webkitExitFullscreen) {
+document.webkitExitFullscreen();
+}
+}
+}
+
+document.addEventListener("contextmenu", function(e) {
+if (isExamRunning) e.preventDefault();
+});
+
+// Deteksi tombol PrintScreen & pintasan Screenshot / Rekam Layar
+document.addEventListener("keyup", function(e) {
+if (!isExamRunning) return;
+if (e.key === "PrintScreen" || e.keyCode === 44) {
+triggerViolation("Terdeteksi menekan tombol Screenshot (PrintScreen)!");
+}
+});
+
+document.addEventListener("keydown", function(e) {
+if (!isExamRunning) return;
+// Deteksi Win+Shift+S / Cmd+Shift+3/4/5 / Ctrl+P / F12 / Ctrl+C
+if (
+e.key === "PrintScreen" ||
+e.keyCode === 44 ||
+(e.metaKey && e.shiftKey) ||
+(e.ctrlKey && e.shiftKey && (e.key === "S" || e.key === "s" || e.key === "I" || e.key === "i")) ||
+(e.ctrlKey && (e.key === "c" || e.key === "C" || e.key === "p" || e.key === "P" || e.key === "u" || e.key === "U")) ||
+e.key === "F12"
+) {
+e.preventDefault();
+triggerViolation("Terdeteksi percobaan Screenshot / Rekam Layar / Pintasan Terlarang!");
+}
+});
+
+// Deteksi pindah tab, tarik panel notifikasi (rekam layar/screenshot HP), atau keluar aplikasi
+document.addEventListener("visibilitychange", function() {
+if (document.hidden && isExamRunning) {
+triggerViolation("Terdeteksi keluar dari halaman web atau berpindah aplikasi!");
+}
+});
+
+window.addEventListener("blur", function() {
+if (isExamRunning) {
+triggerViolation("Terdeteksi membuka panel sistem (Screenshot / Rekam Layar) atau keluar jendela ujian!");
+}
+});
+
+document.addEventListener("fullscreenchange", function() {
+if (!document.fullscreenElement && isExamRunning) {
+triggerViolation("Terdeteksi keluar dari mode layar penuh (Fullscreen)!");
+}
+});
+
+// 6. HUKUMAN BERTINGKAT: 1 MENIT -> 5 MENIT -> 10 MENIT
+function triggerViolation(reasonText) {
+if (!isExamRunning || isLockedByPenalty) return;
+
+var now = Date.now();
+if (now - lastViolationStamp < 1800) return;
+lastViolationStamp = now;
+
+violationCount++;
+document.getElementById("badge-violation").textContent = "Pelanggaran: " + violationCount + " / " + maxViolationsAllowed;
+
+if (violationCount > maxViolationsAllowed) {
+// Pelanggaran ke-4: Diskualifikasi
+finishExam(true);
+return;
+}
+
+// Tentukan durasi hukuman sesuai urutan pelanggaran
+var penaltySeconds = 60;
+var tierLabel = "Hukuman Pelanggaran Ke-1 (1 Menit)";
+if (violationCount === 1) {
+penaltySeconds = 60; // 1 menit
+tierLabel = "Hukuman Pelanggaran Ke-1: Kunci Layar 1 Menit";
+} else if (violationCount === 2) {
+penaltySeconds = 300; // 5 menit
+tierLabel = "Hukuman Pelanggaran Ke-2: Kunci Layar 5 Menit";
+} else if (violationCount === 3) {
+penaltySeconds = 600; // 10 menit
+tierLabel = "Hukuman Pelanggaran Ke-3 (Terakhir): Kunci Layar 10 Menit";
+}
+
+startPenaltyModal(penaltySeconds, tierLabel, reasonText);
+}
+
+function formatMinutesSeconds(totalSec) {
+var m = Math.floor(totalSec / 60);
+var s = totalSec % 60;
+return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+}
+
+function startPenaltyModal(seconds, tierLabel, reasonText) {
+isLockedByPenalty = true;
+var remaining = seconds;
+
+var overlay = document.getElementById("penalty-overlay");
+var modal = document.getElementById("penalty-modal");
+var timerText = document.getElementById("penalty-timer-text");
+var tierInfo = document.getElementById("penalty-tier-info");
+var descEl = document.getElementById("penalty-desc");
+var unlockBtn = document.getElementById("btn-unlock");
+
+modal.style.animation = "none";
+modal.offsetHeight;
+modal.style.animation = "modalShake 0.45s ease";
+
+descEl.textContent = reasonText + " (Pelanggaran ke-" + violationCount + " dari maksimal " + maxViolationsAllowed + ").";
+tierInfo.textContent = tierLabel;
+timerText.textContent = formatMinutesSeconds(remaining);
+unlockBtn.disabled = true;
+unlockBtn.textContent = "Terkunci (" + formatMinutesSeconds(remaining) + ")";
+overlay.classList.remove("hidden");
+
+clearInterval(penaltyCountdownInterval);
+penaltyCountdownInterval = setInterval(function() {
+remaining--;
+if (remaining > 0) {
+timerText.textContent = formatMinutesSeconds(remaining);
+unlockBtn.textContent = "Terkunci (" + formatMinutesSeconds(remaining) + ")";
+} else {
+clearInterval(penaltyCountdownInterval);
+timerText.textContent = "00:00";
+unlockBtn.disabled = false;
+unlockBtn.textContent = "Lanjutkan Kembali Ujian";
+}
+}, 1000);
+}
+
+// 7. TIMER UJIAN 60 MENIT
+function startExamTimer() {
+examDurationSeconds = 60 * 60;
+var timerEl = document.getElementById("exam-timer");
+timerEl.classList.remove("hidden", "urgent");
+timerEl.textContent = "Sisa Waktu: 60:00";
+
+clearInterval(examTimerInterval);
+examTimerInterval = setInterval(function() {
+examDurationSeconds--;
+if (examDurationSeconds <= 300) {
+timerEl.classList.add("urgent");
+}
+if (examDurationSeconds > 0) {
+timerEl.textContent = "Sisa Waktu: " + formatMinutesSeconds(examDurationSeconds);
+} else {
+clearInterval(examTimerInterval);
+finishExam(false);
+}
+}, 1000);
+}
+
+// 8. ALUR UJIAN (MULAI, TAMPIL SOAL, JAWAB, SELESAI)
+function startExam() {
+var nameInput = document.getElementById("input-nama").value.trim();
+var classInput = document.getElementById("input-kelas").value.trim();
+
+if (!nameInput || !classInput) {
+alert("Harap isi Nama Lengkap dan Kelas / Instansi terlebih dahulu sebelum memulai ujian.");
+return;
+}
+
+studentName = nameInput;
+studentClass = classInput;
+currentIndex = 0;
+correctCount = 0;
+wrongCount = 0;
+violationCount = 0;
+answerStatus = new Array(questions.length).fill(null);
+isExamRunning = true;
+isLockedByPenalty = false;
+
+document.getElementById("display-nama").textContent = studentName;
+document.getElementById("display-kelas").textContent = studentClass;
+document.getElementById("badge-violation").textContent = "Pelanggaran: 0 / " + maxViolationsAllowed;
+
+buildNavDots();
+requestSafeFullscreen();
+startExamTimer();
+
+document.getElementById("register-screen").classList.add("hidden");
+document.getElementById("result-screen").classList.add("hidden");
+document.getElementById("exam-screen").classList.remove("hidden");
+
+renderQuestion();
+}
+
+function renderQuestion() {
+var item = questions[currentIndex];
+document.getElementById("q-category").textContent = "Kategori: " + item.cat;
+document.getElementById("q-number").textContent = "Soal " + (currentIndex + 1) + " dari " + questions.length;
+document.getElementById("q-progress").style.width = (((currentIndex + 1) / questions.length) * 100) + "%";
+document.getElementById("q-text").textContent = item.q;
+
+var optContainer = document.getElementById("q-options");
+optContainer.innerHTML = "";
+var fbBox = document.getElementById("q-feedback");
+fbBox.style.display = "none";
+fbBox.className = "feedback-box";
+document.getElementById("btn-next").classList.add("hidden");
+
+var letters = ["A", "B", "C", "D"];
+for (var i = 0; i < item.opts.length; i++) {
+(function(idx) {
+var btn = document.createElement("button");
+btn.type = "button";
+btn.className = "opt-btn";
+btn.innerHTML = '<span class="opt-letter">' + letters[idx] + '</span><span>' + item.opts[idx] + '</span>';
+btn.addEventListener("click", function() {
+handleAnswer(idx, btn);
+});
+optContainer.appendChild(btn);
+})(i);
+}
+
+updateNavDots();
+}
+
+function handleAnswer(chosenIdx, chosenBtn) {
+var item = questions[currentIndex];
+var allBtns = document.querySelectorAll("button.opt-btn");
+for (var i = 0; i < allBtns.length; i++) {
+allBtns[i].disabled = true;
+}
+
+var letters = ["A", "B", "C", "D"];
+var fbBox = document.getElementById("q-feedback");
+var fbStatus = document.getElementById("feedback-status");
+var fbReason = document.getElementById("feedback-reason");
+
+if (chosenIdx === item.ans) {
+chosenBtn.classList.add("correct");
+correctCount++;
+answerStatus[currentIndex] = true;
+fbBox.classList.add("is-correct");
+fbStatus.textContent = "Jawaban Anda Benar (" + letters[chosenIdx] + ")";
+fbReason.textContent = "Penjelasan: " + item.why;
+} else {
+chosenBtn.classList.add("wrong");
+allBtns[item.ans].classList.add("correct");
+wrongCount++;
+answerStatus[currentIndex] = false;
+fbBox.classList.add("is-wrong");
+fbStatus.textContent = "Jawaban Anda Salah (Memilih " + letters[chosenIdx] + ", Seharusnya " + letters[item.ans] + ")";
+fbReason.textContent = "Alasan Salah & Pembahasan: Pilihan " + letters[chosenIdx] + " tidak tepat. " + item.why;
+}
+
+fbBox.style.display = "block";
+updateNavDots();
+
+var nextBtn = document.getElementById("btn-next");
+nextBtn.textContent = (currentIndex === questions.length - 1) ? "Selesai & Lihat Laporan Nilai" : "Lanjut ke Soal Berikutnya";
+nextBtn.classList.remove("hidden");
+}
+
+function goNextQuestion() {
+currentIndex++;
+if (currentIndex < questions.length) {
+renderQuestion();
+} else {
+finishExam(false);
+}
+}
+
+function finishExam(isDisqualified) {
+isExamRunning = false;
+isLockedByPenalty = false;
+clearInterval(examTimerInterval);
+clearInterval(penaltyCountdownInterval);
+document.getElementById("penalty-overlay").classList.add("hidden");
+document.getElementById("exam-timer").classList.add("hidden");
+exitSafeFullscreen();
+
+document.getElementById("exam-screen").classList.add("hidden");
+document.getElementById("result-screen").classList.remove("hidden");
+
+var now = new Date();
+var timeStr = String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0") + ":" + String(now.getSeconds()).padStart(2, "0") + " WIB";
+
+document.getElementById("res-nama").textContent = studentName;
+document.getElementById("res-kelas").textContent = studentClass;
+document.getElementById("res-time").textContent = timeStr;
+document.getElementById("res-correct").textContent = correctCount + " dari " + questions.length;
+document.getElementById("res-wrong").textContent = wrongCount + " dari " + questions.length;
+document.getElementById("res-viol").textContent = violationCount + " kali";
+
+var badge = document.getElementById("res-badge");
+var title = document.getElementById("res-title");
+var scoreEl = document.getElementById("res-score");
+var subEl = document.getElementById("res-subtitle");
+
+if (isDisqualified) {
+badge.textContent = "DISKUALIFIKASI PELANGGARAN";
+badge.className = "badge-status badge-fail";
+title.textContent = "Ujian Dihentikan Sistem";
+scoreEl.textContent = "0";
+scoreEl.style.color = "var(--danger)";
+subEl.textContent = "Sesi dibatalkan otomatis karena melampaui batas maksimal pelanggaran (by Putra).";
+} else {
+var finalScore = Math.round((correctCount / questions.length) * 100);
+scoreEl.textContent = finalScore;
+if (finalScore >= 75) {
+badge.textContent = "LULUS EVALUASI";
+badge.className = "badge-status badge-pass";
+scoreEl.style.color = "var(--success)";
+} else {
+badge.textContent = "BELUM MEMENUHI KKM (75)";
+badge.className = "badge-status badge-fail";
+scoreEl.style.color = "var(--danger)";
+}
+title.textContent = "Laporan Hasil Ujian Selesai";
+subEl.textContent = "Nilai Akhir Resmi (Skala 100) • Sistem CBT by Putra";
+}
+}
+
+document.getElementById("btn-start-exam").addEventListener("click", startExam);
+document.getElementById("btn-next").addEventListener("click", goNextQuestion);
+document.getElementById("btn-unlock").addEventListener("click", function() {
+isLockedByPenalty = false;
+document.getElementById("penalty-overlay").classList.add("hidden");
+requestSafeFullscreen();
+});
+document.getElementById("btn-restart").addEventListener("click", function() {
+document.getElementById("result-screen").classList.add("hidden");
+document.getElementById("register-screen").classList.remove("hidden");
+});
+</script>
+</body>
+</html>
